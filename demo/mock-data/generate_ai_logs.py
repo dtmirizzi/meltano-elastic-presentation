@@ -19,19 +19,26 @@ EVENTS_PER_DAY_RANGE = (50, 200)
 
 # Real OpenClaw contributors (from GitHub API)
 CONTRIBUTORS = [
-    {"login": "steipete", "email": "steipete@openclaw.dev", "weight": 0.25},
-    {"login": "vincentkoc", "email": "vincent@openclaw.dev", "weight": 0.15},
-    {"login": "obviyus", "email": "obviyus@openclaw.dev", "weight": 0.10},
-    {"login": "gumadeiras", "email": "gumadeiras@openclaw.dev", "weight": 0.08},
-    {"login": "Takhoffman", "email": "takhoffman@openclaw.dev", "weight": 0.07},
-    {"login": "qkal", "email": "qkal@openclaw.dev", "weight": 0.06},
-    {"login": "linghaoSu", "email": "linghaosu@openclaw.dev", "weight": 0.05},
-    {"login": "openperf", "email": "openperf@openclaw.dev", "weight": 0.05},
-    # Bots (for testing bot detection)
-    {"login": "dependabot[bot]", "email": "dependabot@github.com", "weight": 0.08},
-    {"login": "renovate[bot]", "email": "renovate@openclaw.dev", "weight": 0.06},
-    # Synthetic agents
-    {"login": "openclaw-agent", "email": "agent@openclaw.dev", "weight": 0.05},
+    # Humans (may be AI-assisted)
+    {"login": "steipete", "email": "steipete@openclaw.dev", "weight": 0.20, "type": "human"},
+    {"login": "vincentkoc", "email": "vincent@openclaw.dev", "weight": 0.12, "type": "human"},
+    {"login": "obviyus", "email": "obviyus@openclaw.dev", "weight": 0.08, "type": "human"},
+    {"login": "gumadeiras", "email": "gumadeiras@openclaw.dev", "weight": 0.06, "type": "human"},
+    {"login": "Takhoffman", "email": "takhoffman@openclaw.dev", "weight": 0.05, "type": "human"},
+    {"login": "qkal", "email": "qkal@openclaw.dev", "weight": 0.04, "type": "human"},
+    {"login": "linghaoSu", "email": "linghaosu@openclaw.dev", "weight": 0.04, "type": "human"},
+    {"login": "openperf", "email": "openperf@openclaw.dev", "weight": 0.04, "type": "human"},
+    
+    # Bots (rule-based automation)
+    {"login": "dependabot[bot]", "email": "dependabot@github.com", "weight": 0.08, "type": "bot"},
+    {"login": "renovate[bot]", "email": "renovate@openclaw.dev", "weight": 0.06, "type": "bot"},
+    {"login": "codecov[bot]", "email": "codecov@openclaw.dev", "weight": 0.03, "type": "bot"},
+    
+    # Autonomous Agents (AI-driven, goal-oriented)
+    {"login": "openclaw-agent", "email": "agent@openclaw.dev", "weight": 0.08, "type": "agent"},
+    {"login": "devin-ai", "email": "devin@openclaw.dev", "weight": 0.06, "type": "agent"},
+    {"login": "cursor-agent", "email": "cursor@openclaw.dev", "weight": 0.04, "type": "agent"},
+    {"login": "aider-bot", "email": "aider@openclaw.dev", "weight": 0.02, "type": "agent"},
 ]
 
 MODELS = [

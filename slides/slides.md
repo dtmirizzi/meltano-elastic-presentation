@@ -148,35 +148,83 @@ Author: @steipete
 
 # Your Contribution Graph is Lying
 
-<div class="grid grid-cols-3 gap-4 mt-8">
+<div class="grid grid-cols-2 gap-8 mt-8">
 
-<div class="text-center p-4 border border-white/20 rounded">
+<div>
+<div class="text-center p-4 border border-white/20 rounded mb-4">
   <div class="text-4xl mb-2">👤</div>
   <div class="font-bold">Human</div>
   <div class="dim text-sm">Traditional contributor</div>
 </div>
 
 <div class="text-center p-4 border border-white/20 rounded" v-click>
+  <div class="text-4xl mb-2">👤✨</div>
+  <div class="font-bold">AI-Assisted Human</div>
+  <div class="dim text-sm">Copilot, Claude, ChatGPT</div>
+</div>
+</div>
+
+<div>
+<div class="text-center p-4 border border-blue-500/30 rounded mb-4" v-click>
   <div class="text-4xl mb-2">🤖</div>
   <div class="font-bold">Bot</div>
-  <div class="dim text-sm">dependabot, renovate, codecov</div>
+  <div class="dim text-sm">Rule-based automation</div>
+  <div class="dim text-xs mt-1">dependabot, renovate, codecov</div>
 </div>
 
-<div class="text-center p-4 border border-white/20 rounded" v-click>
+<div class="text-center p-4 border border-purple-500/30 rounded" v-click>
   <div class="text-4xl mb-2">🦾</div>
-  <div class="font-bold">Agent</div>
-  <div class="dim text-sm">Devin, Cursor, OpenClaw</div>
+  <div class="font-bold">Autonomous Agent</div>
+  <div class="dim text-sm">AI-driven, goal-oriented</div>
+  <div class="dim text-xs mt-1">Devin, OpenClaw, Cursor Agent</div>
+</div>
 </div>
 
 </div>
 
-<div class="mt-8 text-center" v-click>
+---
 
-And the hidden one...
+# Bots vs Agents: Know the Difference
 
-<div class="text-2xl mt-4">
-  <span class="highlight">👤 + 🤖 = AI-Assisted Human</span>
+<div class="grid grid-cols-2 gap-8">
+
+<div>
+
+### 🤖 Bots (Rule-Based)
+
+- Triggered by events (schedule, webhook)
+- Deterministic behavior
+- Single-purpose
+- **Examples:**
+  - dependabot → "update deps"
+  - renovate → "update deps"  
+  - codecov → "post coverage"
+
+<div class="mt-4 dim text-sm">Easy to identify: predictable, repetitive</div>
+
 </div>
+
+<div v-click>
+
+### 🦾 Agents (Autonomous AI)
+
+- Goal-driven, multi-step reasoning
+- Non-deterministic
+- Can write features, fix bugs, refactor
+- **Examples:**
+  - Devin → "implement auth flow"
+  - OpenClaw → "fix this issue"
+  - Cursor Agent → "refactor module"
+
+<div class="mt-4 dim text-sm">Harder to track: looks like human work</div>
+
+</div>
+
+</div>
+
+<div class="mt-6 text-center" v-click>
+
+<span class="warn">Agents are the hard problem. They do real engineering.</span>
 
 </div>
 
@@ -187,9 +235,9 @@ And the hidden one...
 | Metric | Problem in AI Era |
 |--------|-------------------|
 | **Deployment Frequency** | <span class="warn">Bots inflate this 10x</span> |
-| **Lead Time** | <span class="warn">AI PRs merge instantly</span> |
-| **Change Failure Rate** | <span class="warn">Who's accountable?</span> |
-| **Contributor Leaderboard** | <span class="warn">@dependabot is #1</span> |
+| **Lead Time** | <span class="warn">Agents ship instantly</span> |
+| **Change Failure Rate** | <span class="warn">Who's accountable? Human or Agent?</span> |
+| **Contributor Leaderboard** | <span class="warn">@dependabot is #1, @devin-ai is #2</span> |
 
 <v-click>
 
@@ -197,7 +245,7 @@ And the hidden one...
 
 **We're not measuring developer productivity.**
 
-We're measuring **bot activity + AI token consumption**.
+We're measuring **bot activity + agent output + AI token consumption**.
 
 </div>
 
@@ -213,7 +261,7 @@ layout: center
 
 # AI-Era Metrics
 
-<div class="grid grid-cols-2 gap-8">
+<div class="grid grid-cols-3 gap-6">
 
 <div>
 
@@ -222,7 +270,7 @@ layout: center
 - Tokens per PR
 - Tokens per feature
 - Model distribution
-- AI efficiency (LOC / 1K tokens)
+- Cost per change
 
 </div>
 
@@ -230,25 +278,36 @@ layout: center
 
 ### Identity & Attribution
 
-- Human vs Bot vs Agent breakdown
-- AI-assisted commit detection
-- True collaboration mapping
-- Human oversight percentage
+- Human vs Bot vs Agent
+- AI-assisted detection
+- True collaboration map
+- Accountability chain
+
+</div>
+
+<div v-click>
+
+### 🦾 Agent Metrics
+
+- Tasks completed
+- Human intervention rate
+- Autonomy score
+- Agent session duration
 
 </div>
 
 </div>
 
-<div class="mt-8" v-click>
+<div class="mt-6" v-click>
 
 ### Adapted DORA
 
 | Classic | AI-Era |
 |---------|--------|
 | Lead Time | Lead Time <span class="dim">(humans only)</span> |
-| Deploy Freq | Deploy Freq <span class="dim">(exclude bots)</span> |
-| — | Time to First AI Assist |
-| — | Human Oversight Required % |
+| Deploy Freq | Deploy Freq <span class="dim">(exclude bots & agents)</span> |
+| Change Fail Rate | Change Fail Rate <span class="dim">(by contributor type)</span> |
+| — | Agent Autonomy % <span class="dim">(tasks without human intervention)</span> |
 
 </div>
 
@@ -317,27 +376,32 @@ layout: center
 # Identity Classification
 
 ```python
-def classify_contributor(login: str, known_bots: set) -> str:
-    # Bots: explicit markers
+def classify_contributor(login: str) -> str:
+    # Bots: rule-based automation
     if login.endswith('[bot]'):
         return 'bot'
-    if login in known_bots:  # dependabot, renovate, codecov-bot
+    if login in KNOWN_BOTS:      # dependabot, renovate, codecov
         return 'bot'
     
-    # Agents: AI coding assistants
-    if login in KNOWN_AGENTS:  # devin-ai, cursor-agent
+    # Agents: autonomous AI (the hard problem)
+    if login in KNOWN_AGENTS:    # devin-ai, cursor-agent, openclaw-agent
         return 'agent'
     
-    # Everyone else
     return 'human'
 
-def is_ai_assisted(event, ai_audit_logs) -> bool:
+def enrich_event(event, ai_audit_logs) -> dict:
     """Join on user_id + timestamp window"""
-    return any(
-        log.user_id == event.contributor_id
-        and abs(log.timestamp - event.timestamp) < timedelta(hours=1)
-        for log in ai_audit_logs
-    )
+    ai_session = find_matching_session(event, ai_audit_logs)
+    
+    return {
+        **event,
+        'ai_assisted': ai_session is not None,
+        'ai_tokens': ai_session.tokens_total if ai_session else 0,
+        'ai_model': ai_session.model if ai_session else None,
+        # Agent-specific
+        'autonomous': event.contributor_type == 'agent',
+        'required_human_review': ai_session.had_intervention if ai_session else False
+    }
 ```
 
 ---
@@ -537,15 +601,26 @@ class: text-center
 
 # Your metrics need to evolve with your tools.
 
-<div class="mt-12">
+<div class="mt-8 flex justify-center items-center gap-12">
 
-<span class="dim">github.com/dtmirizzi/meltano-elastic-presentation</span>
+<div>
+<img src="/qr-dtizzal.png" alt="dtizzal.com" class="w-40 h-40" />
+<div class="dim text-sm mt-2">dtizzal.com</div>
+</div>
 
-<div class="mt-8">
+<div class="text-left">
 
 **DT Mirizzi**
 
-dtizzal.com • @dtmirizzi
+<div class="dim text-sm mt-2">
+
+📦 github.com/dtmirizzi/meltano-elastic-presentation
+
+🔌 hub.meltano.com/loaders/target-elasticsearch
+
+🌐 dtizzal.com
+
+</div>
 
 </div>
 
@@ -564,4 +639,8 @@ class: text-center
 
 The lobster way.
 
+</div>
+
+<div class="mt-8">
+<img src="/qr-dtizzal.png" alt="dtizzal.com" class="w-32 h-32 mx-auto opacity-70" />
 </div>

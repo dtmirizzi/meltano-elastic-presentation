@@ -101,6 +101,26 @@
 - **Same as T1-T4 but filtered**: `contributor_type = 'human'`
 - **Purpose**: Compare filtered vs unfiltered
 
+### A11: Agent Autonomy Score (Gauge)
+- **Query**: % of agent PRs merged without human intervention
+- **Visualization**: Gauge (0-100%)
+- **Insight**: How independent are your agents?
+
+### A12: Bot vs Agent Comparison (Bar Chart)
+- **Query**: Count of events by contributor_type (bot vs agent)
+- **Split by**: event_type (commit, PR, review)
+- **Insight**: Bots do deps, agents do features
+
+### A13: Agent Task Completion (Table)
+- **Query**: PRs where `contributor_type = 'agent'`
+- **Columns**: Agent, PR Title, Tokens Used, Human Interventions, Merged
+- **Insight**: Per-agent productivity tracking
+
+### A14: Change Failure Rate by Contributor Type (Bar)
+- **Query**: % of PRs with revert/hotfix, grouped by contributor_type
+- **Bars**: Human, Bot, Agent
+- **Insight**: Who introduces more bugs?
+
 ---
 
 ## Dashboard 3: Semantic Search
