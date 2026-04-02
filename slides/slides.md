@@ -16,13 +16,42 @@ mdc: true
 ---
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap');
+
 :root {
   --slidev-theme-primary: #2dc7ff;
   --slidev-theme-background: #0a0a0a;
 }
 
+/* Video background */
+.slidev-page {
+  position: relative;
+}
+
+.slidev-page::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.75);
+  z-index: -1;
+}
+
+#video-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  z-index: -2;
+  opacity: 0.4;
+}
+
 .slidev-layout {
-  background: #0a0a0a;
+  background: transparent;
   color: rgba(255, 255, 255, 0.87);
   font-family: 'Courier Prime', 'Courier New', monospace;
 }
@@ -57,6 +86,10 @@ code {
   color: #69db7c;
 }
 </style>
+
+<video id="video-bg" autoplay loop muted playsinline>
+  <source src="/Background.mp4" type="video/mp4">
+</video>
 
 # Developer Metrics in the AI Era
 
