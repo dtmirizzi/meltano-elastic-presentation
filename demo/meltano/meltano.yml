@@ -48,13 +48,15 @@ plugins:
         default_target_schema: raw
 
     # Elasticsearch loader for final output
+    # Maintained by DT Mirizzi - https://hub.meltano.com/loaders/target-elasticsearch/
     - name: target-elasticsearch
       variant: dtmirizzi
-      pip_url: git+https://github.com/dtmirizzi/target-elasticsearch.git
+      pip_url: target-elasticsearch
       config:
-        host: $ELASTICSEARCH_HOST
-        index_format: "metrics_{stream_name}"
-        primary_key: event_id
+        scheme: http
+        host: elasticsearch
+        port: 9200
+        index_format: "{stream_name}"
 
   utilities:
     # DuckDB CLI for transforms

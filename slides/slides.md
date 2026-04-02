@@ -78,6 +78,8 @@ code {
 
 I gave a talk on **Meltano + Elasticsearch** for developer metrics.
 
+I built `target-elasticsearch` for Meltano. <span class="dim">(still maintaining it)</span>
+
 DORA metrics told us everything we needed.
 
 - ✅ Deployment Frequency
@@ -273,6 +275,7 @@ layout: center
 
 - **Meltano**: ELT orchestration, extract from GitHub + AI logs
 - **DuckDB**: Denormalization, identity classification, enrichment
+- **target-elasticsearch**: Singer target I maintain → hub.meltano.com
 - **Elasticsearch**: Dense embeddings for semantic search + visualization
 
 </v-clicks>
@@ -498,6 +501,12 @@ open http://localhost:5601
 <div class="mt-8 text-center">
 
 **All open source. All in Docker.**
+
+<div class="mt-4 dim text-sm">
+
+`target-elasticsearch` → [hub.meltano.com/loaders/target-elasticsearch](https://hub.meltano.com/loaders/target-elasticsearch/)
+
+</div>
 
 </div>
 

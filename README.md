@@ -2,7 +2,8 @@
 
 > **Presentation for:** Joint Elastic Silicon Valley User Group & Bay Area Apache Kafka Meetup  
 > **Date:** April 2026  
-> **Duration:** 30 min (25 + Q&A)
+> **Duration:** 30 min (25 + Q&A)  
+> **Presenter:** DT Mirizzi - Maintainer of [target-elasticsearch](https://hub.meltano.com/loaders/target-elasticsearch/)
 
 ## 🎯 Abstract
 
@@ -211,6 +212,7 @@ open http://localhost:5601
 ## 🛠️ Tech Stack
 
 - **[Meltano](https://meltano.com/)** - ELT orchestration
+- **[target-elasticsearch](https://hub.meltano.com/loaders/target-elasticsearch/)** - Elasticsearch loader for Meltano *(maintained by the presenter)*
 - **[DuckDB](https://duckdb.org/)** - In-process transforms
 - **[Elasticsearch](https://www.elastic.co/)** - Search + vector store
 - **[Kibana](https://www.elastic.co/kibana)** - Visualization
