@@ -8,14 +8,19 @@ import json
 import os
 import requests
 import duckdb
+import urllib3
 from datetime import datetime, timedelta
 from pathlib import Path
+
+# Disable SSL warnings for corporate proxies
+urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
 # Config
 GITHUB_REPO = "openclaw/openclaw"
 GITHUB_TOKEN = os.getenv("GITHUB_TOKEN", "")
 ES_HOST = os.getenv("ES_HOST", "http://localhost:9200")
 DB_PATH = "metrics.duckdb"
+SKIP_SSL = os.getenv("SKIP_SSL", "true").lower() == "true"
 
 def fetch_github_data():
     """Fetch commits and PRs from GitHub API."""
@@ -28,22 +33,28 @@ def fetch_github_data():
     # Fetch commits
     commits = []
     url = f"https://api.github.com/repos/{GITHUB_REPO}/commits?per_page=100"
-    resp = requests.get(url, headers=headers)
-    if resp.status_code == 200:
-        commits = resp.json()
-        print(f"  ✓ Fetched {len(commits)} commits")
-    else:
-        print(f"  ⚠ Could not fetch commits: {resp.status_code}")
+    try:
+        resp = requests.get(url, headers=headers, verify=not SKIP_SSL)
+        if resp.status_code == 200:
+            commits = resp.json()
+            print(f"  ✓ Fetched {len(commits)} commits")
+        else:
+            print(f"  ⚠ Could not fetch commits: {resp.status_code}")
+    except requests.exceptions.SSLError:
+        print(f"  ⚠ SSL error fetching commits (corporate proxy?)")
     
     # Fetch PRs
     prs = []
     url = f"https://api.github.com/repos/{GITHUB_REPO}/pulls?state=all&per_page=100"
-    resp = requests.get(url, headers=headers)
-    if resp.status_code == 200:
-        prs = resp.json()
-        print(f"  ✓ Fetched {len(prs)} PRs")
-    else:
-        print(f"  ⚠ Could not fetch PRs: {resp.status_code}")
+    try:
+        resp = requests.get(url, headers=headers, verify=not SKIP_SSL)
+        if resp.status_code == 200:
+            prs = resp.json()
+            print(f"  ✓ Fetched {len(prs)} PRs")
+        else:
+            print(f"  ⚠ Could not fetch PRs: {resp.status_code}")
+    except requests.exceptions.SSLError:
+        print(f"  ⚠ SSL error fetching PRs (corporate proxy?)")
     
     return commits, prs
 
@@ -124,7 +135,9 @@ def transform_data(commits, prs, ai_logs):
     con.execute("DROP TABLE IF EXISTS raw_ai_logs")
     con.execute("DROP TABLE IF EXISTS contribution_events")
     
-    # Load commits
+    # Load commits using pandas
+    import pandas as pd
+    
     commit_records = []
     for c in commits:
         author = c.get("author", {}) or {}
@@ -139,10 +152,8 @@ def transform_data(commits, prs, ai_logs):
         })
     
     if commit_records:
-        con.execute("""
-            CREATE TABLE raw_commits AS 
-            SELECT * FROM read_json_auto(?)
-        """, [json.dumps(commit_records)])
+        df = pd.DataFrame(commit_records)
+        con.execute("CREATE TABLE raw_commits AS SELECT * FROM df")
     
     # Load PRs
     pr_records = []
@@ -160,17 +171,13 @@ def transform_data(commits, prs, ai_logs):
         })
     
     if pr_records:
-        con.execute("""
-            CREATE TABLE raw_prs AS 
-            SELECT * FROM read_json_auto(?)
-        """, [json.dumps(pr_records)])
+        df = pd.DataFrame(pr_records)
+        con.execute("CREATE TABLE raw_prs AS SELECT * FROM df")
     
     # Load AI logs
     if ai_logs:
-        con.execute("""
-            CREATE TABLE raw_ai_logs AS 
-            SELECT * FROM read_json_auto(?)
-        """, [json.dumps(ai_logs)])
+        df = pd.DataFrame(ai_logs)
+        con.execute("CREATE TABLE raw_ai_logs AS SELECT * FROM df")
     
     # Create denormalized events table
     con.execute("""
@@ -180,7 +187,7 @@ def transform_data(commits, prs, ai_logs):
         SELECT 
             'commit_' || sha AS event_id,
             'commit' AS event_type,
-            timestamp::timestamp AS timestamp,
+            c.timestamp::timestamp AS timestamp,
             author_login AS contributor_login,
             author_email AS contributor_email,
             CASE 

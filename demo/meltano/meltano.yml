@@ -1,7 +1,6 @@
-version: 1
 project_id: meltano-elastic-ai-metrics
-
 default_environment: dev
+send_anonymous_usage_stats: false
 
 environments:
   - name: dev
@@ -16,81 +15,94 @@ environments:
 
 plugins:
   extractors:
-    # GitHub extractor for real OpenClaw data
+    # GitHub extractor - custom definition (no Hub needed)
     - name: tap-github
-      variant: meltanolabs
+      namespace: tap_github
       pip_url: git+https://github.com/MeltanoLabs/tap-github.git
+      executable: tap-github
+      capabilities:
+        - catalog
+        - state
+        - discover
       config:
         auth_token: $GITHUB_TOKEN
-        metrics_log_level: DEBUG
+      settings:
+        - name: auth_token
+          kind: password
+        - name: repositories
+          kind: array
+        - name: start_date
+          kind: date_iso8601
       select:
         - commits.*
         - pull_requests.*
         - issues.*
         - contributors.*
-        - pull_request_commits.*
 
-    # JSONL extractor for AI audit logs
+    # JSONL extractor - custom definition
     - name: tap-jsonl
-      variant: meltanolabs
-      pip_url: git+https://github.com/MeltanoLabs/tap-jsonl.git
+      namespace: tap_jsonl
+      pip_url: tap-jsonl
+      executable: tap-jsonl
+      capabilities:
+        - catalog
+        - discover
+      settings:
+        - name: paths
+          kind: array
       config:
         paths:
-          - /data/ai_audit_logs/*.jsonl
+          - ../mock-data/ai_audit_logs/*.jsonl
 
   loaders:
-    # DuckDB loader for intermediate storage
+    # DuckDB loader - custom definition
     - name: target-duckdb
-      variant: jwills
+      namespace: target_duckdb
       pip_url: target-duckdb~=0.6
+      executable: target-duckdb
+      settings:
+        - name: filepath
+          kind: string
+        - name: default_target_schema
+          kind: string
       config:
-        filepath: $DUCKDB_PATH
+        filepath: ${MELTANO_PROJECT_ROOT}/output/metrics.duckdb
         default_target_schema: raw
 
-    # Elasticsearch loader for final output
-    # Maintained by DT Mirizzi - https://hub.meltano.com/loaders/target-elasticsearch/
+    # Elasticsearch loader - maintained by DT Mirizzi
     - name: target-elasticsearch
-      variant: dtmirizzi
+      namespace: target_elasticsearch
       pip_url: target-elasticsearch
+      executable: target-elasticsearch
+      settings:
+        - name: scheme
+          kind: string
+        - name: host
+          kind: string
+        - name: port
+          kind: integer
+        - name: index_format
+          kind: string
       config:
         scheme: http
-        host: elasticsearch
+        host: localhost
         port: 9200
         index_format: "{stream_name}"
 
-  utilities:
-    # DuckDB CLI for transforms
-    - name: duckdb
-      namespace: duckdb
-      pip_url: duckdb
-      executable: duckdb
-      
-  # Transform jobs
 jobs:
   - name: extract-github
     tasks:
       - tap-github target-duckdb
 
-  - name: extract-ai-logs  
+  - name: extract-ai-logs
     tasks:
       - tap-jsonl target-duckdb
 
-  - name: transform
+  - name: load-to-elastic
     tasks:
-      - duckdb:run-transforms
-
-  - name: load-elastic
-    tasks:
-      - tap-duckdb target-elasticsearch
+      - tap-github target-elasticsearch
 
   - name: full-pipeline
     tasks:
       - tap-github target-duckdb
       - tap-jsonl target-duckdb
-      - duckdb:run-transforms
-      - tap-duckdb target-elasticsearch
-
-schedules:
-  - name: daily-sync
-    interval: "@daily"
-    job: full-pipeline
