@@ -20,17 +20,13 @@ mdc: true
 
 :root {
   --slidev-theme-primary: #2dc7ff;
-  --slidev-theme-background: transparent;
+  --slidev-theme-background: #0a0a0a;
 }
 
 .slidev-layout {
-  background: transparent !important;
+  background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)), url('/background.jpg') center/cover no-repeat fixed !important;
   color: rgba(255, 255, 255, 0.87);
   font-family: 'Courier Prime', 'Courier New', monospace;
-}
-
-.slidev-page {
-  background: transparent !important;
 }
 
 h1, h2, h3 {
