@@ -254,6 +254,55 @@ We're measuring **bot activity + agent output + AI token consumption**.
 </v-click>
 
 ---
+
+# Slop Rate: The Quality Signal
+
+<div class="grid grid-cols-2 gap-8">
+
+<div>
+
+### What is Slop Rate?
+
+```
+Slop Rate = Closed PRs / Total PRs
+```
+
+PRs that were **closed without merging**:
+- Rejected by reviewers
+- Abandoned by author
+- Superseded by better solution
+- Failed CI/CD permanently
+
+</div>
+
+<div v-click>
+
+### Why It Matters for AI
+
+| Contributor Type | Expected Slop |
+|-----------------|---------------|
+| Human | ~5-10% |
+| Bot | ~1-2% |
+| Agent | <span class="warn">???</span> |
+| AI-Assisted Human | <span class="warn">???</span> |
+
+<div class="mt-4 text-sm">
+
+High agent slop rate = **poor prompt engineering** or **wrong tool for the job**
+
+</div>
+
+</div>
+
+</div>
+
+<div class="mt-6 text-center" v-click>
+
+<span class="highlight">Track slop rate by contributor type to measure AI code quality</span>
+
+</div>
+
+---
 layout: center
 ---
 
@@ -294,7 +343,7 @@ layout: center
 - Tasks completed
 - Human intervention rate
 - Autonomy score
-- Agent session duration
+- **Slop rate** (closed PRs)
 
 </div>
 
@@ -309,7 +358,7 @@ layout: center
 | Lead Time | Lead Time <span class="dim">(humans only)</span> |
 | Deploy Freq | Deploy Freq <span class="dim">(exclude bots & agents)</span> |
 | Change Fail Rate | Change Fail Rate <span class="dim">(by contributor type)</span> |
-| — | Agent Autonomy % <span class="dim">(tasks without human intervention)</span> |
+| — | Slop Rate <span class="dim">(% PRs closed without merge, by type)</span> |
 
 </div>
 

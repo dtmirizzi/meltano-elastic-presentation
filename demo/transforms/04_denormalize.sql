@@ -112,6 +112,19 @@ SELECT
     
     -- Flags
     contributor_type = 'human' AND ai_assisted AS is_ai_assisted_human,
-    contributor_type != 'human' AS is_automated
+    contributor_type != 'human' AS is_automated,
+    
+    -- Slop rate fields (for PRs)
+    CASE 
+        WHEN event_type = 'pull_request' THEN
+            CASE WHEN time_to_merge_hours IS NULL THEN true ELSE false END
+        ELSE NULL
+    END AS is_slop,  -- PR was closed without merge
+    
+    CASE 
+        WHEN event_type = 'pull_request' THEN
+            CASE WHEN time_to_merge_hours IS NOT NULL THEN true ELSE false END
+        ELSE NULL
+    END AS was_merged
     
 FROM final.contribution_events;

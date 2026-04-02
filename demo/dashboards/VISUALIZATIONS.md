@@ -121,6 +121,24 @@
 - **Bars**: Human, Bot, Agent
 - **Insight**: Who introduces more bugs?
 
+### A15: Slop Rate by Contributor Type (Bar)
+- **Query**: % of PRs closed without merge, grouped by contributor_type
+- **Calculation**: `count(state='closed' AND merged_at IS NULL) / count(*)`
+- **Bars**: Human, Bot, Agent, AI-Assisted Human
+- **Insight**: AI code quality signal
+
+### A16: Slop Rate Over Time (Line)
+- **Query**: Weekly slop rate trend
+- **Split by**: contributor_type
+- **Y-axis**: % closed without merge
+- **Insight**: Is AI quality improving?
+
+### A17: Slop Rate vs Tokens (Scatter)
+- **Query**: Per-PR: tokens_total vs was_merged (0/1)
+- **X-axis**: Tokens used
+- **Y-axis**: Merge rate
+- **Insight**: Does more AI effort = better outcomes?
+
 ---
 
 ## Dashboard 3: Semantic Search

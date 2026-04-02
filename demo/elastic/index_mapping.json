@@ -62,7 +62,9 @@
       "event_week": { "type": "date" },
       "event_month": { "type": "date" },
       "is_ai_assisted_human": { "type": "boolean" },
-      "is_automated": { "type": "boolean" }
+      "is_automated": { "type": "boolean" },
+      "is_slop": { "type": "boolean" },
+      "was_merged": { "type": "boolean" }
     }
   }
 }
