@@ -1,0 +1,68 @@
+{
+  "settings": {
+    "number_of_shards": 1,
+    "number_of_replicas": 0,
+    "analysis": {
+      "analyzer": {
+        "commit_message_analyzer": {
+          "type": "custom",
+          "tokenizer": "standard",
+          "filter": ["lowercase", "stop", "snowball"]
+        }
+      }
+    }
+  },
+  "mappings": {
+    "properties": {
+      "event_id": { "type": "keyword" },
+      "event_type": { "type": "keyword" },
+      "timestamp": { "type": "date" },
+      "repo": { "type": "keyword" },
+      
+      "contributor_login": { "type": "keyword" },
+      "contributor_id": { "type": "long" },
+      "contributor_email": { "type": "keyword" },
+      "contributor_type": { "type": "keyword" },
+      "contributor_org": { "type": "keyword" },
+      "contributor_team": { "type": "keyword" },
+      
+      "lines_added": { "type": "integer" },
+      "lines_deleted": { "type": "integer" },
+      "files_changed": { "type": "integer" },
+      "time_to_merge_hours": { "type": "float" },
+      "review_cycles": { "type": "integer" },
+      
+      "ai_assisted": { "type": "boolean" },
+      "ai_tokens_total": { "type": "integer" },
+      "ai_tokens_input": { "type": "integer" },
+      "ai_tokens_output": { "type": "integer" },
+      "ai_model": { "type": "keyword" },
+      "ai_sessions": { "type": "keyword" },
+      "ai_tool_calls": { "type": "keyword" },
+      
+      "text_content": { 
+        "type": "text",
+        "analyzer": "commit_message_analyzer",
+        "fields": {
+          "keyword": { "type": "keyword", "ignore_above": 256 }
+        }
+      },
+      
+      "text_embedding": {
+        "type": "dense_vector",
+        "dims": 384,
+        "index": true,
+        "similarity": "cosine"
+      },
+      
+      "pr_number": { "type": "integer" },
+      
+      "lines_per_1k_tokens": { "type": "float" },
+      "event_day": { "type": "date" },
+      "event_week": { "type": "date" },
+      "event_month": { "type": "date" },
+      "is_ai_assisted_human": { "type": "boolean" },
+      "is_automated": { "type": "boolean" }
+    }
+  }
+}
