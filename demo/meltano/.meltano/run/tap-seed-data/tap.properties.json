@@ -1,0 +1,338 @@
+{
+  "streams": [
+    {
+      "tap_stream_id": "jsonl",
+      "replication_key": "_sdc_last_modified",
+      "replication_method": "INCREMENTAL",
+      "key_properties": [],
+      "schema": {
+        "properties": {
+          "event_id": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "event_type": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "timestamp": {
+            "format": "date-time",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "contributor_login": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "contributor_email": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "contributor_type": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "lines_added": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "lines_deleted": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "time_to_merge_hours": {
+            "type": [
+              "null"
+            ]
+          },
+          "ai_tokens_total": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "ai_model": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "ai_assisted": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "text_content": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "pr_number": {
+            "type": [
+              "null"
+            ]
+          },
+          "is_slop": {
+            "type": [
+              "null"
+            ]
+          },
+          "was_merged": {
+            "type": [
+              "null"
+            ]
+          },
+          "_sdc_last_modified": {
+            "description": "Replication checkpoint (file mtime or row date)",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "_sdc_filename": {
+            "description": "Filename reference",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "_sdc_stream": {
+            "description": "Stream (table_name) reference",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema"
+      },
+      "stream": "jsonl",
+      "metadata": [
+        {
+          "breadcrumb": [
+            "properties",
+            "event_id"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "event_type"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "timestamp"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "contributor_login"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "contributor_email"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "contributor_type"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "lines_added"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "lines_deleted"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "time_to_merge_hours"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "ai_tokens_total"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "ai_model"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "ai_assisted"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "text_content"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "pr_number"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "is_slop"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "was_merged"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "_sdc_last_modified"
+          ],
+          "metadata": {
+            "inclusion": "automatic",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "_sdc_filename"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [
+            "properties",
+            "_sdc_stream"
+          ],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        },
+        {
+          "breadcrumb": [],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true,
+            "selected-by-default": true,
+            "table-key-properties": [],
+            "forced-replication-method": "INCREMENTAL",
+            "valid-replication-keys": [
+              "_sdc_last_modified"
+            ]
+          }
+        }
+      ],
+      "selected": true
+    }
+  ]
+}

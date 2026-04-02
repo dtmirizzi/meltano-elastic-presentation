@@ -39,7 +39,7 @@ plugins:
         - issues.*
         - contributors.*
 
-    # JSONL extractor - custom definition
+    # JSONL extractor for AI audit logs
     - name: tap-jsonl
       namespace: tap_jsonl
       pip_url: tap-jsonl
@@ -53,6 +53,20 @@ plugins:
       config:
         paths:
           - ../mock-data/ai_audit_logs/*.jsonl
+
+    # JSONL extractor for pre-extracted seed data (demo fallback)
+    - name: tap-seed-data
+      namespace: tap_seed_data
+      pip_url: tap-jsonl
+      executable: tap-jsonl
+      capabilities:
+        - catalog
+        - discover
+      settings:
+        - name: path
+          kind: string
+      config:
+        path: ${MELTANO_PROJECT_ROOT}/seed-data/contribution_events.jsonl
 
   loaders:
     # DuckDB loader - custom definition
@@ -87,7 +101,8 @@ plugins:
         scheme: http
         host: localhost
         port: 9200
-        index_format: "{stream_name}"
+        index_format: "contribution_events"
+        validate_records: false
 
 jobs:
   - name: extract-github
@@ -100,9 +115,14 @@ jobs:
 
   - name: load-to-elastic
     tasks:
-      - tap-github target-elasticsearch
+      - tap-seed-data target-elasticsearch
 
   - name: full-pipeline
     tasks:
       - tap-github target-duckdb
       - tap-jsonl target-duckdb
+
+  # Demo pipeline using pre-extracted seed data (no network needed)
+  - name: demo-pipeline
+    tasks:
+      - tap-seed-data target-elasticsearch
