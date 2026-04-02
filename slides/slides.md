@@ -64,8 +64,6 @@ code {
 }
 </style>
 
-<VideoBackground />
-
 # Developer Metrics in the AI Era
 
 <div class="pt-12">

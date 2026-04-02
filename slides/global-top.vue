@@ -1,24 +1,24 @@
 <template>
-  <div class="video-container">
+  <div class="video-bg-container">
     <video autoplay loop muted playsinline>
       <source src="/Background.mp4" type="video/mp4">
     </video>
-    <div class="overlay"></div>
+    <div class="video-overlay"></div>
   </div>
 </template>
 
-<style scoped>
-.video-container {
+<style>
+.video-bg-container {
   position: fixed;
   top: 0;
   left: 0;
   width: 100vw;
   height: 100vh;
-  z-index: -10;
-  overflow: hidden;
+  z-index: -100;
+  pointer-events: none;
 }
 
-.video-container video {
+.video-bg-container video {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -27,15 +27,16 @@
   width: auto;
   height: auto;
   transform: translate(-50%, -50%);
-  opacity: 0.4;
+  object-fit: cover;
+  opacity: 0.5;
 }
 
-.overlay {
+.video-overlay {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(0, 0, 0, 0.7);
+  background: rgba(0, 0, 0, 0.65);
 }
 </style>
