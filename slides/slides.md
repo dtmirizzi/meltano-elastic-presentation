@@ -604,8 +604,13 @@ class: text-center
 <div class="mt-8 flex justify-center items-center gap-12">
 
 <div>
-<img src="/qr-dtizzal.png" alt="dtizzal.com" class="w-40 h-40" />
+<img src="/qr-dtizzal.png" alt="dtizzal.com" class="w-32 h-32" />
 <div class="dim text-sm mt-2">dtizzal.com</div>
+</div>
+
+<div>
+<img src="/qr-repo.png" alt="GitHub Repo" class="w-32 h-32" />
+<div class="dim text-sm mt-2">Slides + Demo Repo</div>
 </div>
 
 <div class="text-left">
@@ -614,11 +619,7 @@ class: text-center
 
 <div class="dim text-sm mt-2">
 
-📦 github.com/dtmirizzi/meltano-elastic-presentation
-
 🔌 hub.meltano.com/loaders/target-elasticsearch
-
-🌐 dtizzal.com
 
 </div>
 
