@@ -20,40 +20,17 @@ mdc: true
 
 :root {
   --slidev-theme-primary: #2dc7ff;
-  --slidev-theme-background: #0a0a0a;
-}
-
-/* Video background */
-.slidev-page {
-  position: relative;
-}
-
-.slidev-page::before {
-  content: '';
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  background: rgba(0, 0, 0, 0.75);
-  z-index: -1;
-}
-
-#video-bg {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  object-fit: cover;
-  z-index: -2;
-  opacity: 0.4;
+  --slidev-theme-background: transparent;
 }
 
 .slidev-layout {
-  background: transparent;
+  background: transparent !important;
   color: rgba(255, 255, 255, 0.87);
   font-family: 'Courier Prime', 'Courier New', monospace;
+}
+
+.slidev-page {
+  background: transparent !important;
 }
 
 h1, h2, h3 {
@@ -87,9 +64,7 @@ code {
 }
 </style>
 
-<video id="video-bg" autoplay loop muted playsinline>
-  <source src="/Background.mp4" type="video/mp4">
-</video>
+<VideoBackground />
 
 # Developer Metrics in the AI Era
 
