@@ -22,40 +22,44 @@ ES_HOST = os.getenv("ES_HOST", "http://localhost:9200")
 DB_PATH = "metrics.duckdb"
 SKIP_SSL = os.getenv("SKIP_SSL", "true").lower() == "true"
 
+GITHUB_PAGES = int(os.getenv("GITHUB_PAGES", "5"))  # pages to fetch (100 items each)
+
+def _fetch_paginated(url, headers, label):
+    """Fetch multiple pages from the GitHub API."""
+    items = []
+    for page in range(1, GITHUB_PAGES + 1):
+        sep = "&" if "?" in url else "?"
+        page_url = f"{url}{sep}page={page}&per_page=100"
+        try:
+            resp = requests.get(page_url, headers=headers, verify=not SKIP_SSL)
+            if resp.status_code != 200:
+                print(f"  ⚠ {label} page {page}: {resp.status_code}")
+                break
+            batch = resp.json()
+            if not batch:
+                break
+            items.extend(batch)
+        except requests.exceptions.SSLError:
+            print(f"  ⚠ SSL error fetching {label} (corporate proxy?)")
+            break
+    print(f"  ✓ Fetched {len(items)} {label}")
+    return items
+
 def fetch_github_data():
     """Fetch commits and PRs from GitHub API."""
     print("📥 Fetching GitHub data...")
-    
+
     headers = {"Accept": "application/vnd.github.v3+json"}
     if GITHUB_TOKEN:
         headers["Authorization"] = f"token {GITHUB_TOKEN}"
-    
-    # Fetch commits
-    commits = []
-    url = f"https://api.github.com/repos/{GITHUB_REPO}/commits?per_page=100"
-    try:
-        resp = requests.get(url, headers=headers, verify=not SKIP_SSL)
-        if resp.status_code == 200:
-            commits = resp.json()
-            print(f"  ✓ Fetched {len(commits)} commits")
-        else:
-            print(f"  ⚠ Could not fetch commits: {resp.status_code}")
-    except requests.exceptions.SSLError:
-        print(f"  ⚠ SSL error fetching commits (corporate proxy?)")
-    
-    # Fetch PRs
-    prs = []
-    url = f"https://api.github.com/repos/{GITHUB_REPO}/pulls?state=all&per_page=100"
-    try:
-        resp = requests.get(url, headers=headers, verify=not SKIP_SSL)
-        if resp.status_code == 200:
-            prs = resp.json()
-            print(f"  ✓ Fetched {len(prs)} PRs")
-        else:
-            print(f"  ⚠ Could not fetch PRs: {resp.status_code}")
-    except requests.exceptions.SSLError:
-        print(f"  ⚠ SSL error fetching PRs (corporate proxy?)")
-    
+
+    commits = _fetch_paginated(
+        f"https://api.github.com/repos/{GITHUB_REPO}/commits",
+        headers, "commits")
+    prs = _fetch_paginated(
+        f"https://api.github.com/repos/{GITHUB_REPO}/pulls?state=all",
+        headers, "PRs")
+
     return commits, prs
 
 
@@ -179,18 +183,18 @@ def transform_data(commits, prs, ai_logs):
         df = pd.DataFrame(ai_logs)
         con.execute("CREATE TABLE raw_ai_logs AS SELECT * FROM df")
     
-    # Create denormalized events table
+    # Create denormalized events table (deduplicated joins)
     con.execute("""
         CREATE TABLE contribution_events AS
-        
+
         -- Commits
-        SELECT 
+        SELECT
             'commit_' || sha AS event_id,
             'commit' AS event_type,
             c.timestamp::timestamp AS timestamp,
             author_login AS contributor_login,
             author_email AS contributor_email,
-            CASE 
+            CASE
                 WHEN author_login LIKE '%[bot]' THEN 'bot'
                 WHEN author_login IN ('dependabot', 'renovate', 'codecov') THEN 'bot'
                 WHEN author_login IN ('devin-ai', 'cursor-agent', 'openclaw-agent') THEN 'agent'
@@ -207,19 +211,22 @@ def transform_data(commits, prs, ai_logs):
             NULL::boolean AS is_slop,
             NULL::boolean AS was_merged
         FROM raw_commits c
-        LEFT JOIN raw_ai_logs ai ON c.author_email = ai.user_email 
-            AND ai.pr_number IS NULL
-        
+        LEFT JOIN (
+            SELECT DISTINCT ON(user_email) *
+            FROM raw_ai_logs WHERE pr_number IS NULL
+            ORDER BY user_email, tokens_total DESC
+        ) ai ON c.author_email = ai.user_email
+
         UNION ALL
-        
+
         -- PRs
-        SELECT 
+        SELECT
             'pr_' || number AS event_id,
             'pull_request' AS event_type,
             created_at::timestamp AS timestamp,
             author_login AS contributor_login,
             author_login || '@example.com' AS contributor_email,
-            CASE 
+            CASE
                 WHEN author_login LIKE '%[bot]' THEN 'bot'
                 WHEN author_login IN ('dependabot', 'renovate', 'codecov') THEN 'bot'
                 WHEN author_login IN ('devin-ai', 'cursor-agent', 'openclaw-agent') THEN 'agent'
@@ -227,8 +234,8 @@ def transform_data(commits, prs, ai_logs):
             END AS contributor_type,
             additions AS lines_added,
             deletions AS lines_deleted,
-            CASE 
-                WHEN merged_at IS NOT NULL 
+            CASE
+                WHEN merged_at IS NOT NULL
                 THEN EXTRACT(EPOCH FROM (merged_at::timestamp - created_at::timestamp)) / 3600.0
                 ELSE NULL
             END AS time_to_merge_hours,
@@ -240,7 +247,11 @@ def transform_data(commits, prs, ai_logs):
             merged_at IS NULL AND closed_at IS NOT NULL AS is_slop,
             merged_at IS NOT NULL AS was_merged
         FROM raw_prs p
-        LEFT JOIN raw_ai_logs ai ON p.number = ai.pr_number
+        LEFT JOIN (
+            SELECT DISTINCT ON(pr_number) *
+            FROM raw_ai_logs WHERE pr_number IS NOT NULL
+            ORDER BY pr_number, tokens_total DESC
+        ) ai ON p.number = ai.pr_number
     """)
     
     count = con.execute("SELECT COUNT(*) FROM contribution_events").fetchone()[0]

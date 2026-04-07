@@ -7,7 +7,7 @@
 
 ## 🎯 Abstract
 
-Five years ago, DORA metrics told us everything we needed to know about developer productivity. Today, our contribution graphs are lying to us. When a PR shows one author but actually involved a human, GitHub Copilot, Claude, and Dependabot—who wrote the code?
+Five years ago, SPACE and DORA metrics told us most of what we wanted to know about developer productivity. Today, our contribution graphs are lying to us. When a PR shows one author but actually involved a human, GitHub Copilot, Claude, and Dependabot—who wrote the code?
 
 This talk revisits developer metrics for the AI era. We'll build a complete observability pipeline using **Meltano** (ETL), **DuckDB** (transforms), and **Elasticsearch** (search + viz) to track traditional DORA metrics alongside new AI-era metrics: tokens per PR, agent attribution, and human-AI collaboration patterns.
 

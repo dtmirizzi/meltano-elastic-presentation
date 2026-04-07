@@ -3,78 +3,52 @@
 ## Prerequisites
 
 - Docker & Docker Compose
-- Python 3.9+
+- Python 3.9+ (for running the pipeline)
 - GitHub Personal Access Token (optional, for live GitHub data)
 
 ## Quick Start
 
-### 1. Start Elasticsearch & Kibana
+### 1. Start the stack
 
 ```bash
 cd demo
-docker-compose up -d elasticsearch kibana
+docker-compose up -d
 ```
 
-Wait for Elasticsearch to be ready:
+This starts Elasticsearch, Kibana, and an init container that automatically:
+- Creates the `contribution_events` index with the full mapping
+- Creates the Kibana index pattern (`contribution_events*`)
+- Imports pre-built dashboards (Traditional DORA + AI-Era Metrics)
+
+Check init progress:
 ```bash
-curl -s http://localhost:9200/_cluster/health | jq .status
-# Should return "green" or "yellow"
+docker-compose logs -f init
 ```
 
-### 2. Generate Mock Data
+### 2. Run the pipeline (demo step)
 
 ```bash
-cd mock-data
-pip install faker
-python generate_ai_logs.py
-```
-
-### 3. Option A: Run with Meltano (Full Pipeline)
-
-```bash
-# Install Meltano
-pip install meltano
-
-# Initialize and install plugins
-cd meltano
-meltano install
-
-# Set GitHub token (optional)
-export GITHUB_TOKEN=your_token_here
-
-# Run the pipeline
-meltano run tap-github target-duckdb
-meltano run tap-jsonl target-duckdb
-python ../transforms/05_generate_embeddings.py
-meltano run tap-duckdb target-elasticsearch
-```
-
-### 3. Option B: Run with Python Scripts (Simpler)
-
-```bash
-# Install dependencies
-pip install duckdb elasticsearch sentence-transformers requests
+pip install duckdb elasticsearch requests pandas
 
 # Run the simplified pipeline
 python run_pipeline.py
 ```
 
-### 4. Open Kibana
+Or with Meltano:
+```bash
+export GITHUB_TOKEN=your_token_here
+docker-compose exec meltano meltano run tap-github target-duckdb
+docker-compose exec meltano meltano run tap-jsonl target-duckdb
+docker-compose exec meltano meltano run tap-duckdb target-elasticsearch
+```
+
+### 3. Open Kibana
 
 ```bash
 open http://localhost:5601
 ```
 
-Create index pattern: `contribution_events*` with time field `timestamp`
-
-## Backup Data
-
-If you want to skip the ETL and just load pre-built dashboards:
-
-```bash
-# Load backup index
-curl -X POST "localhost:9200/_bulk" -H "Content-Type: application/json" --data-binary @backup/contribution_events.ndjson
-```
+Dashboards are pre-loaded — go to **Dashboard** in the side nav.
 
 ## Troubleshooting
 
@@ -83,7 +57,12 @@ curl -X POST "localhost:9200/_bulk" -H "Content-Type: application/json" --data-b
 docker-compose logs elasticsearch
 ```
 
+### Re-run init (reset index + dashboards)
+```bash
+docker-compose up init
+```
+
 ### Meltano plugin issues
 ```bash
-meltano install --clean
+docker-compose exec meltano meltano install --clean
 ```

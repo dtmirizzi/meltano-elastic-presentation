@@ -32,6 +32,19 @@ services:
       elasticsearch:
         condition: service_healthy
 
+  # Init - sets up ES index, Kibana index pattern, and imports dashboards
+  init:
+    image: curlimages/curl:latest
+    container_name: elastic-metrics-init
+    volumes:
+      - ./init/setup.sh:/init/setup.sh
+      - ./elastic/index_mapping.json:/init/index_mapping.json
+      - ./kibana/dashboards.ndjson:/init/dashboards.ndjson
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+    entrypoint: ["sh", "/init/setup.sh"]
+
   # Meltano - ETL orchestration with DuckDB
   meltano:
     build:

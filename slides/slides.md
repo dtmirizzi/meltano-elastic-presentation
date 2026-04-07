@@ -23,32 +23,103 @@ mdc: true
   --slidev-theme-background: #0a0a0a;
 }
 
+/* --- CRT / Terminal effect --- */
+
+/* Scanlines overlay */
+.slidev-layout::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 1px,
+    rgba(0, 0, 0, 0.12) 1px,
+    rgba(0, 0, 0, 0.12) 2px
+  );
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Vignette overlay */
+.slidev-layout::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 50%,
+    rgba(0, 0, 0, 0.55) 100%
+  );
+  pointer-events: none;
+  z-index: 10;
+}
+
 .slidev-layout {
-  background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)), url('/background.jpg') center/cover no-repeat fixed !important;
+  background: linear-gradient(rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.9)), url('/background.jpg') center/cover no-repeat fixed !important;
   color: rgba(255, 255, 255, 0.87);
   font-family: 'Courier Prime', 'Courier New', monospace;
+  position: relative;
+  text-shadow: 0 0 6px rgba(45, 199, 255, 0.35);
 }
 
 h1, h2, h3 {
   color: #ffffff;
   font-family: 'Courier Prime', 'Courier New', monospace;
+  text-shadow: 0 0 10px rgba(45, 199, 255, 0.5), 0 0 20px rgba(45, 199, 255, 0.2);
 }
 
 a {
   color: #2dc7ff;
+  text-shadow: 0 0 8px rgba(45, 199, 255, 0.6);
 }
 
 code {
   background: rgba(255, 255, 255, 0.1);
   color: #2dc7ff;
+  text-shadow: 0 0 6px rgba(45, 199, 255, 0.5);
+}
+
+pre, .slidev-code {
+  font-size: 0.65rem !important;
+  line-height: 1.3 !important;
+  text-shadow: 0 0 4px rgba(45, 199, 255, 0.3);
+}
+
+.shiki,
+.slidev-code,
+pre.slidev-code,
+pre.shiki {
+  background: rgba(0, 0, 0, 0.8) !important;
+  background-color: rgba(0, 0, 0, 0.8) !important;
+  border-radius: 6px;
+  padding: 1em !important;
+}
+
+.slidev-code-wrapper {
+  overflow-x: auto !important;
+}
+
+.arch-diagram pre,
+.arch-diagram .slidev-code {
+  font-size: 1.3rem !important;
+  line-height: 1.4 !important;
+}
+
+.audit-log pre,
+.audit-log .slidev-code {
+  font-size: 0.55rem !important;
+  line-height: 1.3 !important;
 }
 
 .highlight {
   color: #2dc7ff;
+  text-shadow: 0 0 8px rgba(45, 199, 255, 0.6);
 }
 
 .dim {
   color: rgba(255, 255, 255, 0.5);
+  text-shadow: none;
 }
 
 .warn {
@@ -74,6 +145,28 @@ code {
 
 ---
 
+# About Me
+
+<div class="grid grid-cols-[200px_1fr] gap-8 items-center">
+
+<div>
+<img src="/dt-headshot.jpg" class="rounded-full w-48 h-48 object-cover border-2 border-white/20" />
+</div>
+
+<div>
+
+### DT Mirizzi
+
+- Principal Software Engineer @ **Palo Alto Networks**
+- Previously **Obsidian Security**
+- Maintainer of [`target-elasticsearch`](https://hub.meltano.com/loaders/target-elasticsearch/) for Meltano
+
+</div>
+
+</div>
+
+---
+
 # Five Years Ago...
 
 <v-clicks>
@@ -82,22 +175,50 @@ I gave a talk on **Meltano + Elasticsearch** for developer metrics.
 
 I built `target-elasticsearch` for Meltano. <span class="dim">(still maintaining it)</span>
 
-DORA metrics told us everything we needed.
+**The why:** We saw a massive decline in productivity across a 200-engineer organization. Leadership wanted answers. We needed to collect the *why*.
 
-- ✅ Deployment Frequency
-- ✅ Lead Time for Changes
-- ✅ Mean Time to Recovery
-- ✅ Change Failure Rate
+SPACE and DORA metrics told us most of what we wanted.
 
-<div class="mt-8 text-2xl">
+</v-clicks>
+
+---
+
+# SPACE & DORA
+
+<div class="grid grid-cols-2 gap-8">
+
+<div>
+
+### DORA <span class="dim">— DevOps Research & Assessment</span>
+
+- **Deployment Frequency** — how often you ship
+- **Lead Time for Changes** — commit to production
+- **Mean Time to Recovery** — incident response
+- **Change Failure Rate** — % of deploys causing failures
+
+</div>
+
+<div v-click>
+
+### SPACE <span class="dim">— Developer Productivity</span>
+
+- **S**atisfaction & Well-being
+- **P**erformance
+- **A**ctivity
+- **C**ommunication & Collaboration
+- **E**fficiency & Flow
+
+</div>
+
+</div>
+
+<div class="mt-8 text-2xl" v-click>
 
 The world has changed.
 
 **Our metrics haven't.**
 
 </div>
-
-</v-clicks>
 
 ---
 layout: center
@@ -306,65 +427,31 @@ High agent slop rate = **poor prompt engineering** or **wrong tool for the job**
 layout: center
 ---
 
-# We Need New Metrics
+# We need new metrics.
+
+<div class="mt-4 dim">DORA and SPACE got us here. They won't get us there.</div>
 
 ---
 
-# AI-Era Metrics
+# ADAPT Metrics
 
-<div class="grid grid-cols-3 gap-6">
+<div class="dim mb-4">A framework for developer metrics in the AI era</div>
 
-<div>
+<v-clicks>
 
-### Token Economics
+- **A**ttribution — Who wrote this? Human, bot, agent, AI-assisted human
+- **D**istribution — Which models and tools are driving your codebase
+- **A**utonomy — Agent task completion, human intervention rate, slop rate
+- **P**roductivity — Lines changed per 1K tokens, efficiency per contributor type
+- **T**oken Economics — Tokens per PR, tokens per feature, cost per change
 
-- Tokens per PR
-- Tokens per feature
-- Model distribution
-- Cost per change
-
-</div>
-
-<div v-click>
-
-### Identity & Attribution
-
-- Human vs Bot vs Agent
-- AI-assisted detection
-- True collaboration map
-- Accountability chain
-
-</div>
-
-<div v-click>
-
-### 🦾 Agent Metrics
-
-- Tasks completed
-- Human intervention rate
-- Autonomy score
-- **Slop rate** (closed PRs)
-
-</div>
-
-</div>
-
-<div class="mt-6" v-click>
-
-### Adapted DORA
-
-| Classic | AI-Era |
-|---------|--------|
-| Lead Time | Lead Time <span class="dim">(humans only)</span> |
-| Deploy Freq | Deploy Freq <span class="dim">(exclude bots & agents)</span> |
-| Change Fail Rate | Change Fail Rate <span class="dim">(by contributor type)</span> |
-| — | Slop Rate <span class="dim">(% PRs closed without merge, by type)</span> |
-
-</div>
+</v-clicks>
 
 ---
 
 # The Architecture
+
+<div class="arch-diagram">
 
 ```
 ┌─────────────────┐     ┌─────────────────┐     ┌─────────────────┐
@@ -381,14 +468,7 @@ layout: center
         └───────────── Meltano (orchestration) ─────────┘
 ```
 
-<v-clicks>
-
-- **Meltano**: ELT orchestration, extract from GitHub + AI logs
-- **DuckDB**: Denormalization, identity classification, enrichment
-- **target-elasticsearch**: Singer target I maintain → hub.meltano.com
-- **Elasticsearch**: Dense embeddings for semantic search + visualization
-
-</v-clicks>
+</div>
 
 ---
 
@@ -459,28 +539,86 @@ def enrich_event(event, ai_audit_logs) -> dict:
 
 # AI Audit Log Format
 
+<div class="audit-log">
+
 ```json
 {
   "event_id": "evt_a1b2c3d4",
   "timestamp": "2026-03-28T14:32:15Z",
   "user_id": "usr_steipete",
-  "user_email": "steipete@openclaw.dev",
   "model": "claude-sonnet-4-20250514",
   "tokens_input": 2847,
   "tokens_output": 1203,
   "session_id": "sess_pr59760_01",
   "tool_calls": ["read_file", "edit_file", "run_terminal"],
-  "request_context": {
-    "repo": "openclaw/openclaw",
-    "pr_number": 59760,
-    "file_paths": ["src/telegram/handler.ts"]
-  }
+  "pr_number": 59760
 }
 ```
 
+</div>
+
 <div class="mt-4 dim">
 
-Join on `user_email` or `user_id` to enrich GitHub events with AI usage data.
+Join on `user_id` + timestamp window to enrich GitHub events with AI usage data.
+
+</div>
+
+---
+
+# Collecting Session Metrics
+
+You can't analyze what you don't capture.
+
+<v-clicks>
+
+**Tag every PR and commit with the AI session that produced it.**
+
+```bash
+# Claude Code embeds session IDs in commits
+Co-Authored-By: Claude (session_id: sess_abc123)
+```
+
+```bash
+# Or tag PRs via labels / metadata
+gh pr create --body "ai_session_id: sess_abc123"
+```
+
+- Claude Code exposes session IDs — capture them
+- Build hooks that auto-tag commits with session context
+- Without this link, AI audit logs are **orphaned data**
+- The join key between your git history and token usage is the **session ID**
+
+</v-clicks>
+
+---
+
+# The Transform: DuckDB Denormalization
+
+<div class="audit-log">
+
+```sql
+CREATE TABLE contribution_events AS
+SELECT
+    'commit_' || sha AS event_id,
+    'commit' AS event_type,
+    c.timestamp::timestamp AS timestamp,
+    author_login AS contributor_login,
+    CASE
+        WHEN author_login LIKE '%[bot]' THEN 'bot'
+        WHEN author_login IN ('devin-ai', 'cursor-agent') THEN 'agent'
+        ELSE 'human'
+    END AS contributor_type,
+    additions AS lines_added,
+    COALESCE(ai.tokens_total, 0) AS ai_tokens_total,
+    ai.model AS ai_model,
+    ai.tokens_total > 0 AS ai_assisted
+FROM raw_commits c
+LEFT JOIN (
+    SELECT DISTINCT ON(user_email) *
+    FROM raw_ai_logs WHERE pr_number IS NULL
+    ORDER BY user_email, tokens_total DESC
+) ai ON c.author_email = ai.user_email
+```
 
 </div>
 
@@ -626,6 +764,49 @@ open http://localhost:5601
 </div>
 
 ---
+
+# So What Did We Find?
+
+It was a confluence of issues — not one root cause.
+
+<v-clicks>
+
+- **RTO policies** decreased morale, engagement dropped
+- **GitLab runner migration** led to longer build & deployment times
+- **Build fragility** compounded — flaky CI eroded trust in the pipeline
+
+</v-clicks>
+
+<div class="mt-6" v-click>
+
+The metrics told the story. Without them, it was all anecdotal.
+
+</div>
+
+---
+
+# Why It Matters More Now
+
+Back then we were measuring **humans and their tools**.
+
+Now we're onboarding **autonomous agents** — contributors that:
+
+<v-clicks>
+
+- Ship code without human initiation
+- Don't have morale, but do have failure rates
+- Can amplify problems *and* mask them
+- Need accountability just like humans do
+
+</v-clicks>
+
+<div class="mt-6 p-3 border border-blue-500/30 rounded bg-blue-500/10" v-click>
+
+If we needed metrics to diagnose a productivity decline across 200 engineers, imagine diagnosing one across **200 engineers + 50 agents**.
+
+</div>
+
+---
 layout: center
 ---
 
@@ -639,7 +820,7 @@ layout: center
 
 3. **Token economics are real** — track AI consumption per feature
 
-4. **Denormalize for Elastic** — enrich at transform time
+4. **Denormalize for Elastic** — enrich at ETL
 
 5. **Semantic search is powerful** — embed everything
 
