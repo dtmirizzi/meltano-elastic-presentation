@@ -39,7 +39,9 @@
       "ai_model": { "type": "keyword" },
       "ai_sessions": { "type": "keyword" },
       "ai_tool_calls": { "type": "keyword" },
-      
+      "ai_cost_usd": { "type": "float" },
+      "lines_per_1k_tokens": { "type": "float" },
+
       "text_content": { 
         "type": "text",
         "analyzer": "commit_message_analyzer",

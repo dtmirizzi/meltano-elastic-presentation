@@ -236,7 +236,7 @@ layout: center
 
 # The Identity Problem
 
-<div class="grid grid-cols-2 gap-8">
+<div class="grid grid-cols-2 gap-8 text-lg">
 <div>
 
 ### Before AI
@@ -299,7 +299,7 @@ Author: @steipete
   <div class="text-4xl mb-2">🦾</div>
   <div class="font-bold">Autonomous Agent</div>
   <div class="dim text-sm">AI-driven, goal-oriented</div>
-  <div class="dim text-xs mt-1">Devin, OpenClaw, Cursor Agent</div>
+  <div class="dim text-xs mt-1">Devin (Cognition), Cursor Agent (Anysphere), Claude Code (Anthropic)</div>
 </div>
 </div>
 
@@ -335,9 +335,11 @@ Author: @steipete
 - Non-deterministic
 - Can write features, fix bugs, refactor
 - **Examples:**
-  - Devin → "implement auth flow"
-  - OpenClaw → "fix this issue"
-  - Cursor Agent → "refactor module"
+  - Devin <span class="dim">(Cognition)</span> → "implement auth flow"
+  - Cursor Agent <span class="dim">(Anysphere)</span> → "refactor module"
+  - Claude Code <span class="dim">(Anthropic)</span> → "fix this bug"
+
+<div class="mt-4 dim text-sm">Often run by a human (e.g. @steipete) — but who gets the commit?</div>
 
 <div class="mt-4 dim text-sm">Harder to track: looks like human work</div>
 
@@ -627,108 +629,9 @@ layout: center
 class: text-center
 ---
 
-# Live Demo
+# Demo
 
-<div class="text-6xl my-8">🚀</div>
-
-**OpenClaw repository + Synthetic AI data**
-
-Traditional Dashboard → AI-Era Dashboard → Semantic Search
-
----
-
-# Demo: Traditional Dashboard
-
-<div class="text-center dim">
-
-*[Live Kibana Dashboard - Traditional DORA Metrics]*
-
-</div>
-
-<v-clicks>
-
-- DORA gauges look great! ✅
-- Commits trending up! 📈
-- But wait... look at the **contributor leaderboard** 🤔
-- @dependabot has 2x the commits of any human
-- @renovate is #3
-- What are we actually measuring?
-
-</v-clicks>
-
----
-
-# Demo: AI-Era Dashboard
-
-<div class="text-center dim">
-
-*[Live Kibana Dashboard - AI-Era Metrics]*
-
-</div>
-
-<v-clicks>
-
-- **Identity Breakdown**: 45% human, 35% bot, 20% AI-assisted
-- **Tokens/PR**: Average 4,200 tokens per pull request
-- **True Attribution**: PR #59760 → 1 human + 3 AI sessions
-- **Model Distribution**: 60% Claude, 30% GPT-4, 10% other
-- **DORA (Humans Only)**: Now we see the real velocity
-
-</v-clicks>
-
----
-
-# Demo: Semantic Search
-
-<div class="text-center dim">
-
-*[Live Kibana - Dense Vector Search]*
-
-</div>
-
-```
-Query: "Find PRs that refactored callback handling"
-```
-
-<v-click>
-
-Results ranked by semantic similarity, not keyword match.
-
-- PR #59760: "refactor(telegram): centralize approval callback shaping"
-- PR #58234: "fix(slack): callback race condition" 
-- PR #57891: "refactor: webhook handler consolidation"
-
-**Dense embeddings** generated during ETL, stored in Elasticsearch.
-
-</v-click>
-
----
-
-# The Transform: DuckDB → Elastic
-
-```sql
--- 04_denormalize.sql
-WITH github_events AS (
-  SELECT * FROM staging_github
-),
-ai_sessions AS (
-  SELECT * FROM staging_ai_audit_logs
-),
-enriched AS (
-  SELECT 
-    g.*,
-    classify_contributor(g.login) AS contributor_type,
-    COALESCE(a.tokens_total, 0) AS ai_tokens,
-    COALESCE(a.model, NULL) AS ai_model,
-    a.session_id IS NOT NULL AS ai_assisted
-  FROM github_events g
-  LEFT JOIN ai_sessions a 
-    ON g.user_email = a.user_email
-    AND a.timestamp BETWEEN g.timestamp - INTERVAL '1 hour' 
-                        AND g.timestamp + INTERVAL '1 hour'
-)
-SELECT * FROM enriched;
-```
+<div class="text-8xl mt-24 text-center">🚀</div>
 
 ---
 
