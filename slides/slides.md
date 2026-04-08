@@ -129,6 +129,19 @@ pre.shiki {
 .success {
   color: #69db7c;
 }
+
+/* Disable CRT effects for PDF export */
+@media print {
+  .slidev-layout::before,
+  .slidev-layout::after {
+    display: none !important;
+  }
+  .slidev-layout,
+  h1, h2, h3,
+  a, code, pre, .slidev-code {
+    text-shadow: none !important;
+  }
+}
 </style>
 
 # Developer Metrics in the AI Era
@@ -309,48 +322,33 @@ Author: @steipete
 
 # Bots vs Agents: Know the Difference
 
-<div class="grid grid-cols-2 gap-8">
-
+<div class="grid grid-cols-2 gap-6 text-sm">
 <div>
 
-### 🤖 Bots (Rule-Based)
+**🤖 Bots (Rule-Based)** — Triggered by events, deterministic, single-purpose
 
-- Triggered by events (schedule, webhook)
-- Deterministic behavior
-- Single-purpose
-- **Examples:**
-  - dependabot → "update deps"
-  - renovate → "update deps"  
-  - codecov → "post coverage"
+- dependabot → "update deps"
+- renovate → "update deps"
+- codecov → "post coverage"
 
-<div class="mt-4 dim text-sm">Easy to identify: predictable, repetitive</div>
+<span class="dim">Easy to identify: predictable, repetitive</span>
 
 </div>
+<div>
 
-<div v-click>
+**🦾 Agents (Autonomous AI)** — Goal-driven, multi-step reasoning, non-deterministic
 
-### 🦾 Agents (Autonomous AI)
+- Devin <span class="dim">(Cognition)</span> → "implement auth flow"
+- Cursor Agent <span class="dim">(Anysphere)</span> → "refactor module"
+- Claude Code <span class="dim">(Anthropic)</span> → "fix this bug"
 
-- Goal-driven, multi-step reasoning
-- Non-deterministic
-- Can write features, fix bugs, refactor
-- **Examples:**
-  - Devin <span class="dim">(Cognition)</span> → "implement auth flow"
-  - Cursor Agent <span class="dim">(Anysphere)</span> → "refactor module"
-  - Claude Code <span class="dim">(Anthropic)</span> → "fix this bug"
-
-<div class="mt-4 dim text-sm">Often run by a human (e.g. @steipete) — but who gets the commit?</div>
-
-<div class="mt-4 dim text-sm">Harder to track: looks like human work</div>
+<span class="dim">Harder to track: looks like human work</span>
 
 </div>
-
 </div>
 
-<div class="mt-6 text-center" v-click>
-
+<div class="mt-4 text-center">
 <span class="warn">Agents are the hard problem. They do real engineering.</span>
-
 </div>
 
 ---
@@ -469,6 +467,50 @@ layout: center
         │                                               │
         └───────────── Meltano (orchestration) ─────────┘
 ```
+
+</div>
+
+---
+
+# Orchestration Options
+
+<div class="grid grid-cols-3 gap-6">
+
+<div>
+
+### Meltano <span class="dim">(this demo)</span>
+
+- Singer-based ELT
+- Plugin ecosystem (taps + targets)
+- `target-elasticsearch` built for this
+
+</div>
+
+<div v-click>
+
+### Airflow / Dagster
+
+- DAG-based orchestration
+- Complex dependencies & scheduling
+- Production monitoring & alerting
+
+</div>
+
+<div v-click>
+
+### K8s CronJobs / CI Pipelines
+
+- Kubernetes CronJobs
+- GitHub Actions / GitLab CI
+- Lightweight, infra you already have
+
+</div>
+
+</div>
+
+<div class="mt-6 dim text-center" v-click>
+
+The pipeline pattern matters more than the tool.
 
 </div>
 

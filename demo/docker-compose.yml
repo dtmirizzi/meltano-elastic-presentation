@@ -59,6 +59,7 @@ services:
     environment:
       - GITHUB_TOKEN=${GITHUB_TOKEN:-}
       - ELASTICSEARCH_HOST=http://elasticsearch:9200
+      - TARGET_ELASTICSEARCH_HOST=elasticsearch
       - DUCKDB_PATH=/duckdb/metrics.duckdb
     depends_on:
       elasticsearch:
